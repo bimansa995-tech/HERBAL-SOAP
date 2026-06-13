@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get in Touch | HERBAL GARDEN Sri Lanka</title>
+  <meta name="description" content="Have questions about our natural soaps, bulk orders, or shipping? Contact HERBAL GARDEN. Read our FAQs about organic skincare and local ingredients.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botanical: {
+              light: '#EBEFEA',
+              DEFAULT: '#3D5A45',
+              dark: '#26382B',
+              accent: '#8CAE97'
+            },
+            cream: {
+              light: '#FAF8F5',
+              DEFAULT: '#F3EFEA',
+              dark: '#E7E0D4'
+            },
+            earth: {
+              light: '#DFBA91',
+              DEFAULT: '#C49A6C',
+              dark: '#8E6239'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+            'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- CSS Styles -->
+  <style type="text/tailwindcss">
+    @layer base {
+      body {
+        @apply bg-[#FAF8F5] text-stone-800 font-sans antialiased scroll-smooth;
+      }
+      h1, h2, h3, h4 {
+        @apply font-serif;
+      }
+    }
+    
+    /* Remove default triangle in details/summary */
+    summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="opacity-0 animate-fade-in">
+
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-cream-dark transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-full bg-botanical-light flex items-center justify-center text-botanical group-hover:bg-botanical group-hover:text-white transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-xl font-bold uppercase tracking-wider text-botanical-dark">Herbal Garden</span>
+            <span class="block text-[10px] uppercase tracking-[0.25em] text-earth-dark font-sans -mt-1 font-semibold">Sri Lanka</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Home</a>
+          <a href="products.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Our Soaps</a>
+          <a href="about.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Our Story</a>
+          <a href="contact.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Get in Touch</a>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="flex items-center gap-4">
+          <!-- Cart Icon Link -->
+          <a href="purchase.html" class="relative p-2 text-botanical-dark hover:text-earth transition-colors" aria-label="Shopping Cart">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <!-- Badge -->
+            <span class="cart-badge absolute -top-0.5 -right-0.5 hidden w-5 h-5 bg-earth text-white font-semibold text-[10px] rounded-full items-center justify-center animate-pulse">0</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 text-botanical-dark hover:text-earth transition-colors focus:outline-none" aria-expanded="false" aria-label="Toggle Navigation Menu">
+            <svg class="icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg class="icon-close w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#FAF8F5] border-t border-cream-dark shadow-lg absolute w-full left-0 transition-all duration-300">
+      <nav class="flex flex-col p-5 gap-4">
+        <a href="index.html" class="nav-link text-base uppercase tracking-wider py-2">Home</a>
+        <a href="products.html" class="nav-link text-base uppercase tracking-wider py-2">Our Soaps</a>
+        <a href="about.html" class="nav-link text-base uppercase tracking-wider py-2">Our Story</a>
+        <a href="contact.html" class="nav-link text-base uppercase tracking-wider py-2">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER SECTION -->
+  <section class="bg-cream-light border-b border-cream-dark py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-earth font-sans text-xs uppercase tracking-[0.25em] font-semibold">Connect With Us</span>
+      <h1 class="text-4xl sm:text-5xl font-bold text-botanical-dark mt-2 font-serif">Get in Touch</h1>
+      <p class="text-stone-500 font-light mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        Whether you have inquiries about our organic ingredients, bulk customization requests, or simple gift orders, we are here to chat.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT GRID -->
+  <main class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      
+      <!-- Left: Contact Form -->
+      <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-xl border border-cream shadow-sm">
+        <h2 class="font-serif text-2xl font-bold text-botanical-dark mb-6">Send Us a Message</h2>
+        
+        <form id="contact-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-name" class="text-xs font-semibold text-stone-600 uppercase tracking-wider">Your Name</label>
+              <input 
+                type="text" 
+                id="contact-name" 
+                required 
+                placeholder="Enter your name" 
+                class="w-full px-4 py-3 rounded-lg border border-cream-dark bg-[#FAF8F5]/50 focus:outline-none focus:ring-2 focus:ring-botanical/20 focus:border-botanical text-sm"
+              />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-email" class="text-xs font-semibold text-stone-600 uppercase tracking-wider">Email Address</label>
+              <input 
+                type="email" 
+                id="contact-email" 
+                required 
+                placeholder="name@example.com" 
+                class="w-full px-4 py-3 rounded-lg border border-cream-dark bg-[#FAF8F5]/50 focus:outline-none focus:ring-2 focus:ring-botanical/20 focus:border-botanical text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="contact-subject" class="text-xs font-semibold text-stone-600 uppercase tracking-wider">Subject</label>
+            <input 
+              type="text" 
+              id="contact-subject" 
+              required 
+              placeholder="How can we help you?" 
+              class="w-full px-4 py-3 rounded-lg border border-cream-dark bg-[#FAF8F5]/50 focus:outline-none focus:ring-2 focus:ring-botanical/20 focus:border-botanical text-sm"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="contact-message" class="text-xs font-semibold text-stone-600 uppercase tracking-wider">Message</label>
+            <textarea 
+              id="contact-message" 
+              rows="5" 
+              required 
+              placeholder="Write your thoughts here..." 
+              class="w-full px-4 py-3 rounded-lg border border-cream-dark bg-[#FAF8F5]/50 focus:outline-none focus:ring-2 focus:ring-botanical/20 focus:border-botanical text-sm"
+            ></textarea>
+          </div>
+
+          <button 
+            type="submit" 
+            class="bg-botanical hover:bg-botanical-dark text-white font-semibold py-4 px-8 rounded-lg tracking-wider text-xs uppercase shadow-md transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Contact Details & Mock Map -->
+      <div class="lg:col-span-5 space-y-8">
+        
+        <!-- Details Card -->
+        <div class="bg-white p-6 sm:p-8 rounded-xl border border-cream shadow-sm space-y-6">
+          <h2 class="font-serif text-2xl font-bold text-botanical-dark border-b border-cream-dark pb-3">Our Details</h2>
+          
+          <ul class="space-y-4 text-sm font-light text-stone-600">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-earth mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <div>
+                <span class="block font-semibold text-botanical-dark">Workshop Sanctuary</span>
+                <span class="block mt-0.5 text-xs text-stone-500">42 Green Gardens, Kandy, Sri Lanka</span>
+              </div>
+            </li>
+            
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-earth mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <div>
+                <span class="block font-semibold text-botanical-dark">Telephone Support</span>
+                <span class="block mt-0.5 text-xs text-stone-500">+94 81 234 5678</span>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-earth mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <div>
+                <span class="block font-semibold text-botanical-dark">Electronic Correspondence</span>
+                <span class="block mt-0.5 text-xs text-stone-500">hello@herbalgarden.lk</span>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-earth mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <div>
+                <span class="block font-semibold text-botanical-dark">Creative Hours</span>
+                <span class="block mt-0.5 text-xs text-stone-500">Monday - Saturday: 9:00 AM - 6:00 PM</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Premium Mock Map -->
+        <div class="relative h-64 bg-cream rounded-xl overflow-hidden shadow-inner border border-cream-dark flex flex-col items-center justify-center text-center p-6">
+          <div class="absolute inset-0 bg-opacity-5 z-0 flex items-center justify-center opacity-25">
+            <!-- decorative botanical SVG in background to look like a map drawing -->
+            <svg class="w-full h-full text-botanical" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.3">
+              <path d="M10,0 Q15,40 50,50 T90,100" />
+              <path d="M0,30 C30,40 40,10 100,50" />
+              <path d="M30,0 C20,50 80,40 70,100" />
+            </svg>
+          </div>
+          
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-12 h-12 bg-botanical text-white rounded-full flex items-center justify-center shadow-lg mb-3 animate-bounce">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-botanical-dark">HERBAL GARDEN Studio</h3>
+            <p class="text-[10px] uppercase font-sans tracking-widest text-earth mt-1 font-semibold">Green Gardens, Kandy</p>
+            <p class="text-xs text-stone-500 mt-3 max-w-[200px] leading-relaxed">
+              Situated in the botanical heartland of Kandy. Visitors by appointment only.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FAQ SECTION -->
+  <section class="py-24 bg-cream/30 border-t border-cream-dark">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-16">
+        <span class="text-earth font-sans text-xs uppercase tracking-[0.25em] font-semibold">Assistance</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-botanical-dark mt-2 font-serif">Frequently Asked Questions</h2>
+        <div class="w-16 h-1 bg-earth/40 mx-auto mt-6"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-cream shadow-sm p-6 sm:p-8 space-y-2">
+        
+        <!-- Q1 -->
+        <details class="group border-b border-cream-dark py-4 cursor-pointer">
+          <summary class="flex justify-between items-center font-serif text-base sm:text-lg font-bold text-botanical-dark list-none focus:outline-none">
+            <span>How long do the soaps last?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180">
+              <svg class="w-5 h-5 text-earth" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </summary>
+          <p class="text-xs sm:text-sm text-stone-600 font-light mt-3 leading-relaxed">
+            Our handcrafted cold-process soaps typically last 3-4 weeks with daily usage. To maximize their shelf life, always keep them on a well-drained soap dish so they dry completely between washes.
+          </p>
+        </details>
+
+        <!-- Q2 -->
+        <details class="group border-b border-cream-dark py-4 cursor-pointer">
+          <summary class="flex justify-between items-center font-serif text-base sm:text-lg font-bold text-botanical-dark list-none focus:outline-none">
+            <span>Are your products safe for sensitive/allergic skin?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180">
+              <svg class="w-5 h-5 text-earth" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </summary>
+          <p class="text-xs sm:text-sm text-stone-600 font-light mt-3 leading-relaxed">
+            Yes! We strictly formulate without artificial foaming agents (SLS), silicones, parabens, or synthetic fragrance oils. Our soaps are scented exclusively with cold-pressed essential oils and botanical infusions, making them highly compatible with sensitive skin. We recommend Neem & Gotu Kola for extreme sensitivity.
+          </p>
+        </details>
+
+        <!-- Q3 -->
+        <details class="group border-b border-cream-dark py-4 cursor-pointer">
+          <summary class="flex justify-between items-center font-serif text-base sm:text-lg font-bold text-botanical-dark list-none focus:outline-none">
+            <span>Do you accept custom mold orders for weddings/corporate events?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180">
+              <svg class="w-5 h-5 text-earth" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </summary>
+          <p class="text-xs sm:text-sm text-stone-600 font-light mt-3 leading-relaxed">
+            Absolutely. We offer customized soaps shaped with our premium silicone molds for special events. Since cold-process soaps require 4-6 weeks to cure naturally, please contact us at least 2 months prior to your event to finalize details.
+          </p>
+        </details>
+
+        <!-- Q4 -->
+        <details class="group border-b border-cream-dark py-4 cursor-pointer">
+          <summary class="flex justify-between items-center font-serif text-base sm:text-lg font-bold text-botanical-dark list-none focus:outline-none">
+            <span>What are your domestic delivery rates in Sri Lanka?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180">
+              <svg class="w-5 h-5 text-earth" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </summary>
+          <p class="text-xs sm:text-sm text-stone-600 font-light mt-3 leading-relaxed">
+            We provide island-wide shipping across Sri Lanka at a flat rate of LKR 350.00 per order, regardless of weight or destination. Delivery typically takes 2-3 business days for Western Province and 3-5 days for other districts.
+          </p>
+        </details>
+
+        <!-- Q5 -->
+        <details class="group py-4 cursor-pointer">
+          <summary class="flex justify-between items-center font-serif text-base sm:text-lg font-bold text-botanical-dark list-none focus:outline-none">
+            <span>How are the soaps packaged?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180">
+              <svg class="w-5 h-5 text-earth" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </summary>
+          <p class="text-xs sm:text-sm text-stone-600 font-light mt-3 leading-relaxed">
+            In our commitment to eco-conscious living, we avoid plastic wrappers. Every single bar of soap is wrapped in biodegradable parchment paper and enclosed in hand-folded boxes crafted from banana fiber or handmade recycled papers.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-botanical-dark text-cream-light pt-16 pb-8 border-t border-botanical-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-white/10">
+        
+        <!-- Col 1: About Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-xl font-bold uppercase tracking-wider text-white">Herbal Garden</span>
+          </div>
+          <p class="text-stone-300 text-xs font-light leading-relaxed">
+            Lovingly slow-crafting 100% natural, chemical-free herbal soaps using local Sri Lankan ingredients and unique molds.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-earth flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Facebook">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H7v3h2v9h3v-9h3.6L19 8h-4V6.5c0-.8.2-1.1 1-1.1h3V2h-4.3C11 2 9 3.8 9 7v1z"></path></svg>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-earth flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-earth flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Pinterest">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-4.37 23.17c-.07-.63-.13-1.58.03-2.27l1.31-5.57s-.33-.67-.33-1.66c0-1.56.9-2.72 2.03-2.72.95 0 1.41.72 1.41 1.57 0 .96-.61 2.39-.93 3.72-.26 1.12.56 2.03 1.66 2.03 2 0 3.53-2.1 3.53-5.14 0-2.69-1.93-4.57-4.7-4.57-3.2 0-5.07 2.4-5.07 4.87 0 .96.37 2 .83 2.55a.28.28 0 0 1 .06.26l-.32 1.3c-.05.2-.17.25-.39.15-1.46-.68-2.38-2.82-2.38-4.53 0-3.69 2.68-7.08 7.73-7.08 4.06 0 7.21 2.89 7.21 6.75 0 4.03-2.54 7.27-6.07 7.27-1.19 0-2.3-.62-2.68-1.35l-.73 2.78c-.26 1-1 2.24-1.48 3.03A12 12 0 1 0 12 0z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white">Explore</h4>
+          <ul class="space-y-2 text-xs font-light text-stone-300">
+            <li><a href="index.html" class="hover:text-earth transition-colors">Home</a></li>
+            <li><a href="products.html" class="hover:text-earth transition-colors">Our Soaps</a></li>
+            <li><a href="about.html" class="hover:text-earth transition-colors">Our Story</a></li>
+            <li><a href="contact.html" class="hover:text-earth transition-colors">Get in Touch</a></li>
+            <li><a href="purchase.html" class="hover:text-earth transition-colors">Checkout</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Contact Info -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white">Our Sanctuary</h4>
+          <ul class="space-y-2.5 text-xs font-light text-stone-300">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span>42 Green Gardens, Kandy, Sri Lanka</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <span>+94 81 234 5678</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>hello@herbalgarden.lk</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Sourcing -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white">Our Guarantee</h4>
+          <p class="text-stone-300 text-xs font-light leading-relaxed">
+            Every herbal soap is certified chemical-free, SLS/paraben-free, and hand-molded. We guarantee absolute cosmetic purity.
+          </p>
+          <div class="bg-white/5 border border-white/10 rounded p-3 text-[10px] text-stone-300 flex items-center gap-2">
+            <svg class="w-5 h-5 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"></path>
+            </svg>
+            <span>Certified Sri Lanka Natural Product</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] font-light text-stone-400 gap-4">
+        <p>© 2026 HERBAL GARDEN. All Rights Reserved. Crafted with love in Sri Lanka.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-earth transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-earth transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-earth transition-colors">Shipping & Returns</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Link to app.js -->
+  <script src="app.js"></script>
+</body>
+</html>

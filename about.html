@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story | HERBAL GARDEN Sri Lanka</title>
+  <meta name="description" content="Learn about HERBAL GARDEN's dedication to organic skincare. Discover our handcrafted process using local Sri Lankan herbs and unique silicone molds.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botanical: {
+              light: '#EBEFEA',
+              DEFAULT: '#3D5A45',
+              dark: '#26382B',
+              accent: '#8CAE97'
+            },
+            cream: {
+              light: '#FAF8F5',
+              DEFAULT: '#F3EFEA',
+              dark: '#E7E0D4'
+            },
+            earth: {
+              light: '#DFBA91',
+              DEFAULT: '#C49A6C',
+              dark: '#8E6239'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+            'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- CSS Styles -->
+  <style type="text/tailwindcss">
+    @layer base {
+      body {
+        @apply bg-[#FAF8F5] text-stone-800 font-sans antialiased scroll-smooth;
+      }
+      h1, h2, h3, h4 {
+        @apply font-serif;
+      }
+    }
+  </style>
+</head>
+<body class="opacity-0 animate-fade-in">
+
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-cream-dark transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-full bg-botanical-light flex items-center justify-center text-botanical group-hover:bg-botanical group-hover:text-white transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-xl font-bold uppercase tracking-wider text-botanical-dark">Herbal Garden</span>
+            <span class="block text-[10px] uppercase tracking-[0.25em] text-earth-dark font-sans -mt-1 font-semibold">Sri Lanka</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Home</a>
+          <a href="products.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Our Soaps</a>
+          <a href="about.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Our Story</a>
+          <a href="contact.html" class="nav-link text-sm uppercase tracking-wider transition-colors py-2 border-b-2 border-transparent">Get in Touch</a>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="flex items-center gap-4">
+          <!-- Cart Icon Link -->
+          <a href="purchase.html" class="relative p-2 text-botanical-dark hover:text-earth transition-colors" aria-label="Shopping Cart">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <!-- Badge -->
+            <span class="cart-badge absolute -top-0.5 -right-0.5 hidden w-5 h-5 bg-earth text-white font-semibold text-[10px] rounded-full items-center justify-center animate-pulse">0</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 text-botanical-dark hover:text-earth transition-colors focus:outline-none" aria-expanded="false" aria-label="Toggle Navigation Menu">
+            <svg class="icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg class="icon-close w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#FAF8F5] border-t border-cream-dark shadow-lg absolute w-full left-0 transition-all duration-300">
+      <nav class="flex flex-col p-5 gap-4">
+        <a href="index.html" class="nav-link text-base uppercase tracking-wider py-2">Home</a>
+        <a href="products.html" class="nav-link text-base uppercase tracking-wider py-2">Our Soaps</a>
+        <a href="about.html" class="nav-link text-base uppercase tracking-wider py-2">Our Story</a>
+        <a href="contact.html" class="nav-link text-base uppercase tracking-wider py-2">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ABOUT BANNER -->
+  <section class="relative bg-stone-900 py-24 sm:py-32 overflow-hidden flex items-center justify-center">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1607006342411-9a905574572d?auto=format&fit=crop&q=80&w=1920" alt="Herbal soaps background" class="w-full h-full object-cover object-center opacity-30" />
+      <div class="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-900/80 to-stone-950"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
+      <span class="text-earth font-sans text-xs uppercase tracking-[0.25em] font-semibold">Our Origins</span>
+      <h1 class="text-4xl sm:text-6xl font-bold font-serif text-[#F9F6F0] mt-2">Crafted in Sri Lanka, Inspired by Nature</h1>
+      <p class="text-stone-300 font-light mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        The story of HERBAL GARDEN is a journey back to the soil, a return to traditional Ayurvedic skincare, and a celebration of local craftsmanship.
+      </p>
+    </div>
+  </section>
+
+  <!-- STORY SECTION -->
+  <section class="py-24 bg-[#FAF8F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Story Text -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-earth font-sans text-xs uppercase tracking-[0.25em] font-semibold">How We Started</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-botanical-dark font-serif">A Return to Traditional Ayurvedic Wisdom</h2>
+          
+          <p class="text-stone-600 font-light leading-relaxed">
+            HERBAL GARDEN was founded in the historic hills of Kandy, Sri Lanka. Our mission was simple: to create absolute, skin-nourishing luxury using 100% natural, organic botanical materials. Frustrated by synthetic foaming agents, artificial chemical preservatives, and heavy mineral oils in commercial skincare, we looked back at our family recipes.
+          </p>
+          <p class="text-stone-600 font-light leading-relaxed">
+            Sri Lanka has a rich history of Ayurvedic medicine spanning over 3,000 years. By infusing therapeutic local plants like gotu kola, wild turmeric, and neem leaves into vitamin-rich cold-pressed base oils, we discovered we could formulate soaps that heal, soothe, and hydrate skin naturally.
+          </p>
+          <p class="text-stone-600 font-light leading-relaxed">
+            We source our botanical materials directly from local family-owned farms and wild harvesters. We pay fair trade wages, supporting farming families who preserve traditional agriculture practices in Sri Lanka.
+          </p>
+        </div>
+
+        <!-- Story Image -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-full max-w-md">
+            <div class="absolute -inset-4 border border-earth/25 rounded-2xl rotate-3 z-0"></div>
+            <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&q=80&w=800" alt="Handcrafted soap process" class="relative z-10 w-full h-80 sm:h-96 object-cover rounded-2xl shadow-lg border border-cream" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- THE MOLD PROCESS / DETAILED HIGHLIGHT -->
+  <section class="py-24 bg-cream/40 border-t border-b border-cream-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        
+        <!-- Image of molds -->
+        <div class="lg:col-span-5 lg:order-last relative flex justify-center">
+          <div class="relative w-full max-w-md">
+            <div class="absolute -inset-4 border border-botanical/20 rounded-2xl -rotate-3 z-0"></div>
+            <img src="https://images.unsplash.com/photo-1546554137-f86b9593a222?auto=format&fit=crop&q=80&w=800" alt="Aesthetic herbal soap bars on wooden board" class="relative z-10 w-full h-80 sm:h-96 object-cover rounded-2xl shadow-lg border border-cream" />
+          </div>
+        </div>
+
+        <!-- Text details -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-earth font-sans text-xs uppercase tracking-[0.25em] font-semibold">Local Artistry</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-botanical-dark font-serif">The Unique Silicone Molds of Sri Lanka</h2>
+          
+          <p class="text-stone-600 font-light leading-relaxed font-sans">
+            One of the most defining characteristics of a HERBAL GARDEN soap is its shape. Unlike mass-manufactured soaps that are cut with standard industrial wires into plain rectangles, we wanted every bar to feel like a sculpted work of art.
+          </p>
+          
+          <div class="bg-white p-6 rounded-xl border border-cream shadow-sm space-y-4">
+            <h3 class="font-serif text-lg font-bold text-botanical-dark">Supporting Local Craft Shops</h3>
+            <p class="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
+              We hunt through Sri Lankan craft markets, pottery workshops, and local cake decoration shops to discover unique silicone molds. Molds designed for confectionery, relief clay carving, or traditional lace embossing find a second home in our soap studio.
+            </p>
+            <p class="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
+              When we pour our rich botanical soap batter into these local molds, it cures to showcase intricate mandalas, detailed lotus petals, and symmetrical geometric patterns. This artisan process gives each bar a distinct, tactile, and high-quality finish.
+            </p>
+          </div>
+
+          <p class="text-stone-600 font-light leading-relaxed">
+            This extra step means we only make small batches at a time, but it ensures that when you hold our soap in your hands, you feel the authentic warmth of local Sri Lankan artistry.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTANICAL INGREDIENT INVENTORY -->
+  <section class="py-24 bg-[#FAF8F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-earth font-sans text-xs uppercase tracking-[0.25em] font-semibold">Ingredient Sanctuary</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-botanical-dark mt-2 font-serif">Pure Botanicals from Sri Lankan Soil</h2>
+        <p class="text-stone-500 font-light mt-4 text-sm max-w-xl mx-auto">
+          We believe in complete ingredient transparency. Here are the active organic powerhouses that define our therapeutic formulations.
+        </p>
+        <div class="w-16 h-1 bg-earth/40 mx-auto mt-6"></div>
+      </div>
+
+      <!-- Ingredient Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Ingredient 1 -->
+        <div class="bg-white p-6 rounded-xl border border-cream shadow-sm hover:shadow-md hover:border-earth-light/30 transition-all duration-300 flex flex-col group">
+          <div class="w-12 h-12 rounded-full bg-botanical-light text-botanical flex items-center justify-center mb-6 group-hover:bg-botanical group-hover:text-white transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+            </svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-botanical-dark mb-2">King Coconut Oil</h3>
+          <p class="text-xs text-stone-500 font-semibold mb-3">Therapeutic Base</p>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            Unlike standard coconut oil, native Sri Lankan King Coconut oil is packed with high concentrations of antioxidants, creating an incredibly soft, moisturizing, and naturally rich lather.
+          </p>
+        </div>
+
+        <!-- Ingredient 2 -->
+        <div class="bg-white p-6 rounded-xl border border-cream shadow-sm hover:shadow-md hover:border-earth-light/30 transition-all duration-300 flex flex-col group">
+          <div class="w-12 h-12 rounded-full bg-botanical-light text-botanical flex items-center justify-center mb-6 group-hover:bg-botanical group-hover:text-white transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-botanical-dark mb-2">Margosa (Neem)</h3>
+          <p class="text-xs text-stone-500 font-semibold mb-3">Skin Purifier</p>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            Historically revered as a cellular purifier, Neem leaf juice contains natural anti-bacterial agents that soothe acne, heal eczema, and keep skin fresh and clear.
+          </p>
+        </div>
+
+        <!-- Ingredient 3 -->
+        <div class="bg-white p-6 rounded-xl border border-cream shadow-sm hover:shadow-md hover:border-earth-light/30 transition-all duration-300 flex flex-col group">
+          <div class="w-12 h-12 rounded-full bg-botanical-light text-botanical flex items-center justify-center mb-6 group-hover:bg-botanical group-hover:text-white transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-botanical-dark mb-2">Ceylon Cinnamon</h3>
+          <p class="text-xs text-stone-500 font-semibold mb-3">Warm Exfoliant</p>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            Our true Ceylon cinnamon provides a gentle scrubbing texture that removes dead skin cells while lending an antiseptic benefit and a warm, comforting sensory experience.
+          </p>
+        </div>
+
+        <!-- Ingredient 4 -->
+        <div class="bg-white p-6 rounded-xl border border-cream shadow-sm hover:shadow-md hover:border-earth-light/30 transition-all duration-300 flex flex-col group">
+          <div class="w-12 h-12 rounded-full bg-botanical-light text-botanical flex items-center justify-center mb-6 group-hover:bg-botanical group-hover:text-white transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-botanical-dark mb-2">Wild Turmeric</h3>
+          <p class="text-xs text-stone-500 font-semibold mb-3">Radiance Enhancer</p>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            Known locally as Kasturi Kaha, this yellow rhizome stimulates skin cellular repair, fades blemishes, reduces facial hair growth, and leaves a healthy, sun-kissed glow.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-botanical-dark text-cream-light pt-16 pb-8 border-t border-botanical-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-white/10">
+        
+        <!-- Col 1: About Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-xl font-bold uppercase tracking-wider text-white">Herbal Garden</span>
+          </div>
+          <p class="text-stone-300 text-xs font-light leading-relaxed">
+            Lovingly slow-crafting 100% natural, chemical-free herbal soaps using local Sri Lankan ingredients and unique molds.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-earth flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Facebook">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H7v3h2v9h3v-9h3.6L19 8h-4V6.5c0-.8.2-1.1 1-1.1h3V2h-4.3C11 2 9 3.8 9 7v1z"></path></svg>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-earth flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-earth flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Pinterest">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-4.37 23.17c-.07-.63-.13-1.58.03-2.27l1.31-5.57s-.33-.67-.33-1.66c0-1.56.9-2.72 2.03-2.72.95 0 1.41.72 1.41 1.57 0 .96-.61 2.39-.93 3.72-.26 1.12.56 2.03 1.66 2.03 2 0 3.53-2.1 3.53-5.14 0-2.69-1.93-4.57-4.7-4.57-3.2 0-5.07 2.4-5.07 4.87 0 .96.37 2 .83 2.55a.28.28 0 0 1 .06.26l-.32 1.3c-.05.2-.17.25-.39.15-1.46-.68-2.38-2.82-2.38-4.53 0-3.69 2.68-7.08 7.73-7.08 4.06 0 7.21 2.89 7.21 6.75 0 4.03-2.54 7.27-6.07 7.27-1.19 0-2.3-.62-2.68-1.35l-.73 2.78c-.26 1-1 2.24-1.48 3.03A12 12 0 1 0 12 0z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white">Explore</h4>
+          <ul class="space-y-2 text-xs font-light text-stone-300">
+            <li><a href="index.html" class="hover:text-earth transition-colors">Home</a></li>
+            <li><a href="products.html" class="hover:text-earth transition-colors">Our Soaps</a></li>
+            <li><a href="about.html" class="hover:text-earth transition-colors">Our Story</a></li>
+            <li><a href="contact.html" class="hover:text-earth transition-colors">Get in Touch</a></li>
+            <li><a href="purchase.html" class="hover:text-earth transition-colors">Checkout</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Contact Info -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white">Our Sanctuary</h4>
+          <ul class="space-y-2.5 text-xs font-light text-stone-300">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span>42 Green Gardens, Kandy, Sri Lanka</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <span>+94 81 234 5678</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>hello@herbalgarden.lk</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Sourcing -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-white">Our Guarantee</h4>
+          <p class="text-stone-300 text-xs font-light leading-relaxed">
+            Every herbal soap is certified chemical-free, SLS/paraben-free, and hand-molded. We guarantee absolute cosmetic purity.
+          </p>
+          <div class="bg-white/5 border border-white/10 rounded p-3 text-[10px] text-stone-300 flex items-center gap-2">
+            <svg class="w-5 h-5 text-earth flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"></path>
+            </svg>
+            <span>Certified Sri Lanka Natural Product</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] font-light text-stone-400 gap-4">
+        <p>© 2026 HERBAL GARDEN. All Rights Reserved. Crafted with love in Sri Lanka.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-earth transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-earth transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-earth transition-colors">Shipping & Returns</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Link to app.js -->
+  <script src="app.js"></script>
+</body>
+</html>
